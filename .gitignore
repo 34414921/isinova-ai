@@ -1,0 +1,59 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+venv/
+.venv/
+env/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+secrets*
+
+# Database and user data
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated audio
+frontend/audio/
+backend/static/audio/
+
+# AI models - distributed separately
+*.onnx
+*.vrm
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.bin
+
+# Logs and temporary files
+*.log
+logs/
+temp/
+tmp/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated speech files
+*.wav
+# Piper voice model configuration
+backend/models/piper/*.onnx.json
+
+# Piper voice model configuration
+backend/models/piper/*.onnx.json

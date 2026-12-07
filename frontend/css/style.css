@@ -1,0 +1,809 @@
+/* ==========================================
+   IŞINOVA AI - HOLOGRAM INTERFACE
+========================================== */
+
+:root {
+    --bg: #07111f;
+    --bg-light: #0c2032;
+    --panel-bg: rgba(11, 26, 43, 0.82);
+    --primary: #22d3c5;
+    --primary-light: #65fff0;
+    --text: #eaf7ff;
+    --muted: #8ca3b5;
+    --border: rgba(255, 255, 255, 0.09);
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    height: 100vh;
+    height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================
+   BACKGROUND
+========================================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(10, 117, 132, 0.16),
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            #07111f 0%,
+            #081624 55%,
+            #07111f 100%
+        );
+}
+
+.background-glow {
+    position: fixed;
+    width: 720px;
+    height: 720px;
+    background: #087e91;
+    filter: blur(180px);
+    opacity: 0.14;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.topbar {
+    height: 72px;
+    min-height: 72px;
+    flex-shrink: 0;
+    padding: 0 clamp(16px, 4vw, 48px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 20;
+    background: rgba(7, 17, 31, 0.85);
+    backdrop-filter: blur(18px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    background: rgba(34, 211, 197, 0.08);
+    border-radius: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    box-shadow: 0 0 20px rgba(34, 211, 197, 0.14);
+}
+
+.brand h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2.5px;
+}
+
+.brand h2 span {
+    color: var(--primary);
+}
+
+.brand small {
+    display: block;
+    color: #71899c;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 2px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.connection,
+.online-label {
+    display: inline-flex;
+    align-items: center;
+    color: #38d9bc;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #38d9bc;
+    box-shadow: 0 0 12px #38d9bc;
+    margin-right: 7px;
+    flex-shrink: 0;
+    animation: statusPulse 2s infinite;
+}
+
+.sound-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid rgba(120, 210, 255, 0.22);
+    border-radius: 12px;
+    background: rgba(15, 35, 55, 0.78);
+    color: var(--text);
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.sound-toggle:hover {
+    background: rgba(30, 75, 100, 0.85);
+    border-color: var(--primary);
+}
+
+/* ==========================================
+   MAIN LAYOUT (SABİT EKRAN KİLİDİ)
+========================================== */
+
+.main-content {
+    flex: 1;
+    min-height: 0;
+    width: min(1480px, 96%);
+    margin: 0 auto;
+    padding: 12px 0 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(380px, 0.85fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 14px 20px;
+    overflow: hidden;
+}
+
+/* ==========================================
+   WELCOME BANNER (KOMPAKT)
+========================================== */
+
+.welcome {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2px 12px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--primary);
+    letter-spacing: 3.5px;
+    font-size: 9.5px;
+    font-weight: 600;
+}
+
+.welcome h1 {
+    margin-top: 4px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(22px, 2.8vw, 32px);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.welcome h1 span {
+    color: var(--primary);
+    text-shadow: 0 0 25px rgba(34, 211, 197, 0.25);
+}
+
+.welcome p {
+    max-width: 640px;
+    margin: 4px auto 0;
+    color: var(--muted);
+    line-height: 1.45;
+    font-size: 12.5px;
+}
+
+/* ==========================================
+   HOLOGRAM STAGE
+========================================== */
+
+.avatar-stage {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgba(34, 211, 197, 0.16);
+    border-radius: 22px;
+    background:
+        radial-gradient(
+            ellipse at 50% 65%,
+            rgba(12, 173, 178, 0.18),
+            transparent 54%
+        ),
+        rgba(8, 20, 34, 0.62);
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.35);
+}
+
+#avatarCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 2;
+    outline: none;
+}
+
+/* Holographic floor grid */
+
+.hologram-grid {
+    position: absolute;
+    width: 100%;
+    height: 48%;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(34, 211, 197, 0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 197, 0.18) 1px, transparent 1px);
+    background-size: 44px 34px;
+    transform: perspective(260px) rotateX(55deg);
+    transform-origin: bottom;
+    opacity: 0.42;
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 1), transparent 95%);
+}
+
+/* ==========================================
+   HOLOGRAM RINGS
+========================================== */
+
+.hologram-ring {
+    position: absolute;
+    left: 50%;
+    top: 66%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(34, 211, 197, 0.24);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.ring-one {
+    width: 340px;
+    height: 340px;
+    border-top-color: rgba(34, 211, 197, 0.82);
+    border-bottom-color: transparent;
+    box-shadow: 0 0 24px rgba(34, 211, 197, 0.12);
+    animation: ringRotate 15s linear infinite;
+}
+
+.ring-two {
+    width: 430px;
+    height: 430px;
+    border-style: dashed;
+    opacity: 0.58;
+    animation: ringRotateReverse 25s linear infinite;
+}
+
+/* ==========================================
+   LOADING SCREEN
+========================================== */
+
+.avatar-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    z-index: 5;
+    background: rgba(7, 17, 31, 0.72);
+    backdrop-filter: blur(8px);
+    transition: opacity 0.45s ease;
+}
+
+.avatar-loading.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.avatar-loading strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--primary);
+}
+
+.avatar-loading span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.loading-orb {
+    width: 54px;
+    height: 54px;
+    border: 2px solid rgba(34, 211, 197, 0.16);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: loadingSpin 1s linear infinite;
+    box-shadow: 0 0 25px rgba(34, 211, 197, 0.16);
+}
+
+/* ==========================================
+   AVATAR OVERLAYS
+========================================== */
+
+.avatar-label {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(145, 205, 218, 0.78);
+    font-size: 9px;
+    letter-spacing: 3.5px;
+    white-space: nowrap;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.avatar-label-line {
+    width: 28px;
+    height: 1px;
+    background: rgba(34, 211, 197, 0.5);
+}
+
+.avatar-status {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    color: #b8d6e4;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    z-index: 6;
+    padding: 9px 18px;
+    border: 1px solid rgba(34, 211, 197, 0.25);
+    border-radius: 30px;
+    background: rgba(7, 17, 31, 0.78);
+    backdrop-filter: blur(12px);
+}
+
+/* ==========================================
+   CHAT PANEL (SABİT YÜKSEKLİK + İÇ SCROLL)
+========================================== */
+
+.chat-panel {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 18px 20px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
+}
+
+.chat-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.chat-heading strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+}
+
+.chat-heading small {
+    display: block;
+    color: var(--muted);
+    margin-top: 3px;
+    font-size: 11.5px;
+}
+
+.chat-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 14px 6px 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-messages::-webkit-scrollbar {
+    width: 5px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: rgba(34, 211, 197, 0.35);
+    border-radius: 8px;
+}
+
+/* ==========================================
+   CHAT MESSAGES
+========================================== */
+
+.message {
+    max-width: 86%;
+    padding: 11px 15px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    flex-shrink: 0;
+}
+
+.ai-message {
+    background: rgba(19, 44, 64, 0.92);
+    border: 1px solid rgba(38, 207, 195, 0.18);
+    border-bottom-left-radius: 4px;
+    color: var(--text);
+    align-self: flex-start;
+}
+
+.user-message {
+    background: linear-gradient(135deg, #17a89c, #117378);
+    border-bottom-right-radius: 4px;
+    color: #ffffff;
+    align-self: flex-end;
+}
+
+/* ==========================================
+   CHAT INPUT & BUTTONS
+========================================== */
+
+.chat-input-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 15px;
+    background: rgba(8, 23, 36, 0.9);
+    border: 1px solid #223c50;
+    border-radius: 12px;
+    color: #ffffff;
+    outline: none;
+    font-size: 13.5px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.chat-input-area input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(34, 211, 197, 0.12);
+}
+
+.chat-input-area input::placeholder {
+    color: #658094;
+}
+
+.mic-button {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(89, 197, 237, 0.35);
+    border-radius: 12px;
+    background: rgba(89, 197, 237, 0.1);
+    color: #59c5ed;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.mic-button:hover:not(:disabled) {
+    background: rgba(89, 197, 237, 0.22);
+    border-color: #59c5ed;
+    transform: translateY(-1px);
+}
+
+.mic-button.recording {
+    background: rgba(255, 65, 90, 0.18);
+    border-color: #ff415a;
+    color: #ff415a;
+    animation: micPulse 1.2s infinite;
+}
+
+#sendButton {
+    width: 46px;
+    height: 44px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 12px;
+    background: #19b9b3;
+    color: #041815;
+    font-weight: 700;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#sendButton:hover:not(:disabled) {
+    background: var(--primary-light);
+    box-shadow: 0 0 20px rgba(34, 211, 197, 0.28);
+    transform: translateY(-1px);
+}
+
+.chat-input-area button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.chat-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    margin-top: 10px;
+    color: #637e92;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+#recordingStatus {
+    color: #8da8bc;
+    font-size: 11px;
+    letter-spacing: 0.3px;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes loadingSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ringRotate {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes ringRotateReverse {
+    to {
+        transform: translate(-50%, -50%) rotate(-360deg);
+    }
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 12px #38d9bc;
+    }
+    50% {
+        opacity: 0.45;
+        box-shadow: 0 0 3px #38d9bc;
+    }
+}
+
+@keyframes micPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 65, 90, 0.35);
+    }
+    50% {
+        box-shadow: 0 0 0 9px rgba(255, 65, 90, 0);
+    }
+}
+
+/* ==========================================
+   RESPONSIVE (MOBİL VE TABLET)
+========================================== */
+
+@media (max-width: 960px) {
+    html,
+    body {
+        height: auto;
+        overflow-y: auto;
+    }
+
+    .main-content {
+        height: auto;
+        overflow: visible;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 420px 480px;
+        padding: 16px 0 28px;
+    }
+
+    .avatar-stage {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .chat-panel {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .ring-one {
+        width: 280px;
+        height: 280px;
+    }
+
+    .ring-two {
+        width: 350px;
+        height: 350px;
+    }
+}
+
+@media (max-width: 560px) {
+    .topbar {
+        height: 66px;
+        min-height: 66px;
+        padding: 0 14px;
+    }
+
+    .brand-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .brand h2 {
+        font-size: 15px;
+        letter-spacing: 1.5px;
+    }
+
+    .brand small {
+        display: none;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .connection {
+        font-size: 8.5px;
+        letter-spacing: 1px;
+    }
+
+    .sound-toggle {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .sound-toggle #soundToggleText {
+        display: none;
+    }
+
+    .main-content {
+        width: 95%;
+        gap: 14px;
+        grid-template-rows: auto 350px 440px;
+    }
+
+    .avatar-stage,
+    .chat-panel {
+        border-radius: 18px;
+    }
+
+    .chat-panel {
+        padding: 14px;
+    }
+
+    .message {
+        max-width: 92%;
+        font-size: 13px;
+    }
+
+    .ring-one {
+        width: 220px;
+        height: 220px;
+    }
+
+    .ring-two {
+        width: 280px;
+        height: 280px;
+    }
+
+    .avatar-status {
+        bottom: 14px;
+        padding: 8px 14px;
+        font-size: 8.5px;
+        letter-spacing: 2px;
+    }
+
+    .avatar-label {
+        top: 14px;
+        font-size: 7.5px;
+        letter-spacing: 2px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

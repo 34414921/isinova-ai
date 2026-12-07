@@ -1,0 +1,7 @@
+﻿fastapi
+uvicorn[standard]
+ollama
+faster-whisper
+piper-tts
+pydantic
+python-multipart

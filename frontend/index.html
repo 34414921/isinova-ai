@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#07111f">
+    <meta name="description" content="Işınova AI - Işınova Teknoloji tarafından geliştirilen dijital yapay zekâ asistanı.">
+
+    <title>Işınova AI | Dijital Zekânın Yeni Hali</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+            "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3/lib/three-vrm.module.min.js"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <header class="topbar">
+
+        <div class="brand">
+            <span class="brand-icon">I</span>
+
+            <div>
+                <h2>IŞINOVA <span>AI</span></h2>
+                <small>A LIVING DIGITAL INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <div class="header-actions">
+
+            <div class="connection">
+                <span class="status-dot"></span>
+                <span>SİSTEM AKTİF</span>
+            </div>
+
+            <button
+                type="button"
+                id="soundToggle"
+                class="sound-toggle"
+                aria-label="Sesi kapat"
+                aria-pressed="false"
+                title="Sessiz modu aç"
+            >
+                <span id="soundToggleIcon">🔊</span>
+                <span id="soundToggleText">Ses açık</span>
+            </button>
+
+        </div>
+
+    </header>
+
+    <main class="main-content">
+
+        <section class="welcome">
+
+            <span class="eyebrow">
+                IŞINOVA TEKNOLOJİ SUNAR
+            </span>
+
+            <h1>
+                Merhaba, ben <span>Işınova.</span>
+            </h1>
+
+            <p>
+                Yapay zekânın yeni nesliyle tanış.
+                Seninle konuşmak, öğrenmek ve birlikte çalışmak için buradayım.
+            </p>
+
+        </section>
+
+        <section class="avatar-stage" id="avatarStage">
+
+            <canvas
+                id="avatarCanvas"
+                aria-label="Işınova AI üç boyutlu dijital avatarı"
+            ></canvas>
+
+            <div class="hologram-grid"></div>
+            <div class="hologram-ring ring-one"></div>
+            <div class="hologram-ring ring-two"></div>
+
+            <div class="avatar-loading" id="avatarLoading">
+                <div class="loading-orb"></div>
+                <strong>IŞINOVA AI</strong>
+                <span>Dijital avatar hazırlanıyor...</span>
+            </div>
+
+            <div class="avatar-status">
+                <span class="status-dot"></span>
+
+                <span id="avatarStatusText">
+                    IŞINOVA HAZIR
+                </span>
+            </div>
+
+            <div class="avatar-label">
+                <span class="avatar-label-line"></span>
+                <span>DIGITAL HUMAN INTERFACE</span>
+                <span class="avatar-label-line"></span>
+            </div>
+
+        </section>
+
+        <section class="chat-panel">
+
+            <div class="chat-heading">
+
+                <div>
+                    <strong>IŞINOVA AI</strong>
+
+                    <small id="chatStatus">
+                        Size nasıl yardımcı olabilirim?
+                    </small>
+                </div>
+
+                <span class="online-label">
+                    ONLINE
+                </span>
+
+            </div>
+
+            <div
+                class="chat-messages"
+                id="chatMessages"
+                aria-live="polite"
+                aria-label="Sohbet mesajları"
+            >
+
+                <div class="message ai-message">
+                    Merhaba! Ben Işınova. Bugün birlikte ne yapalım?
+                </div>
+
+            </div>
+
+            <form
+                id="chatForm"
+                class="chat-input-area"
+            >
+
+                <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Işınova'ya bir şey sor..."
+                    autocomplete="off"
+                    maxlength="4000"
+                >
+
+                <button
+                    type="button"
+                    id="micButton"
+                    class="mic-button"
+                    aria-label="Sesli konuşmayı başlat"
+                    title="Sesli konuş"
+                >
+                    <span id="micIcon">🎙️</span>
+                </button>
+
+                <button
+                    type="submit"
+                    id="sendButton"
+                    aria-label="Mesaj gönder"
+                    title="Mesaj gönder"
+                >
+                    <span>➤</span>
+                </button>
+
+            </form>
+
+            <div class="chat-footer">
+
+                <span id="recordingStatus">
+                    Mikrofon ile konuşabilir veya mesaj yazabilirsin.
+                </span>
+
+                <div>
+                    IŞINOVA AI • POWERED BY IŞINOVA TEKNOLOJİ
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="/static/js/app.js"></script>
+
+</body>
+
+</html>
